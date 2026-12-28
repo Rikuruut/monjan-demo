@@ -23,31 +23,32 @@
   // maxMs:長い音は 頭から この長さだけ鳴らし、終わりの LAB_FADE_MS で消す
   // 通常のSEはK特性の120ms最大値で -16 dB 前後、連打・操作・環境音は控えめにする。
   const SOUNDS = {
-    press:   { src: "static/sounds/press.wav",   volume: 0.357 },   // ボタンを押した
-    tick:    { src: "static/sounds/tick.wav", volume: 0.685 },   // ひびが増えた・進み具合が上がった
-    crack:   { src: "static/sounds/crack.wav", volume: 0.299 },   // 割れる・ひらく(誕生の瞬間)
+    start: { src: "static/sounds/press.wav", volume: 0.357, lab: "decision10.mp3", labVolume: 0.541, maxMs: 1200, fadeMs: 250 },
+    press:   { src: "static/sounds/press.wav",   volume: 0.357, lab: "decision34.mp3", labVolume: 0.563 },   // ボタンを押した
+    tick:    { src: "static/sounds/tick.wav", lab: "cue-tick.wav", labVolume: 0.7, volume: 0.685 },   // ひびが増えた・進み具合が上がった
+    crack:   { src: "static/sounds/crack.wav", lab: "cue-crack.wav", labVolume: 0.549, volume: 0.299 },   // 割れる・ひらく(誕生の瞬間)
     fanfare: { src: "static/sounds/fanfare.wav", volume: 0.385 },   // モンスターが生まれた
     // がったい中の嵐(fusion のテーマ。2026年11月16日。仮の音は tools/make_storm_sounds.py で合成)
     thunder: { src: "static/sounds/thunder.wav", volume: 0.426 },   // 落雷
     rumble:  { src: "static/sounds/rumble.wav",  volume: 0.478 },   // 遠くの稲光(ゴロゴロ)
-    gust:    { src: "static/sounds/gust.wav",    volume: 0.161, maxMs: 2500 },   // 突風(wind2 は83秒あるので頭だけ)
-    zap:     { src: "static/sounds/zap.wav",     volume: 0.334 },  // 連打で 雷パワーを ためる(たまるほど 高く鳴らす)
+    gust:    { src: "static/sounds/gust.wav",    volume: 0.161, lab: "wind2.mp3", labVolume: 0.488, maxMs: 2500 },   // 突風(wind2 は83秒あるので頭だけ)
+    zap:     { src: "static/sounds/zap.wav",     volume: 0.334, lab: "decision15.mp3", labVolume: 0.707 },  // 連打で 雷パワーを ためる(たまるほど 高く鳴らす)
     // がったい中の 連打の 短い打音(2026年12月14日。design/fusion-wait-04.md の ④B。tools/make_tap_sound.py で 合成した 約90ms の「カッ・ポッ」)。
     // zap(decision15)は 約450ms 残り、毎秒6〜8回の 連打で 余韻が 重なっていた。core.js の tapPower が 読めていれば こちら・
     // まだ / 読めなければ zap(?eggpress=0 でも zap)。maxMs は 付けない(LAB_FADE_MS の 700ms で 頭から 消えてしまう)
     tap:     { src: "static/sounds/fusion_tap.wav", volume: 0.562 },
     // 効果音ラボの素材を重ねたゲーム用SE。素材がない環境では合成音を使用。
-    mashClear1: { src: "static/sounds/mash_clear_1.wav", volume: 0.274 },
-    mashClear2: { src: "static/sounds/mash_clear_2.wav", volume: 0.258 },
-    mashClear3: { src: "static/sounds/mash_clear_3.wav", volume: 0.274 },
-    mashClear4: { src: "static/sounds/mash_clear_4.wav", volume: 0.27 },
-    limitBreak: { src: "static/sounds/mash_clear_4.wav", volume: 0.303 },
-    mashMax:    { src: "static/sounds/mash_max.wav", volume: 0.251 },
+    mashClear1: { src: "static/sounds/mash_clear_1.wav", lab: "mash_clear_1.wav", labVolume: 0.312, volume: 0.274 },
+    mashClear2: { src: "static/sounds/mash_clear_2.wav", lab: "mash_clear_2.wav", labVolume: 0.297, volume: 0.258 },
+    mashClear3: { src: "static/sounds/mash_clear_3.wav", lab: "mash_clear_3.wav", labVolume: 0.294, volume: 0.274 },
+    mashClear4: { src: "static/sounds/mash_clear_4.wav", lab: "mash_clear_4.wav", labVolume: 0.275, volume: 0.27 },
+    limitBreak: { src: "static/sounds/mash_clear_4.wav", lab: "limit_break.wav", labVolume: 0.321, volume: 0.303 },
+    mashMax:    { src: "static/sounds/mash_max.wav", lab: "mash_max.wav", labVolume: 0.394, volume: 0.251 },
   };
   const LAB_FADE_MS = 700;
   // 嵐の環境音(雨と風。くり返し)。window.sfx.storm(大きさ) で流す・0 で止める。
   // がったい中の BGM(FUSION_BGM_VOLUMES)の上に重ねるので、大きさは stormMaxVolume を上限に その割合
-  const STORM = { src: "static/sounds/storm.wav" };
+  const STORM = { src: "static/sounds/storm.wav", lab: "thunderstorm1.mp3" };
   let stormMaxVolume = 0.39; // 雨風は -31 LUFS。予備の storm.wav は録音より約12dB大きい。
   // 通常の撮影曲・合体曲ともバトルの既定音量と同じ -21.5 LUFS。
   const BGM = { src: "static/sounds/generator-bgm.mp3", volume: 0.47 };
@@ -55,7 +56,7 @@
 
   // がったい中の BGM(番号 → ファイル)。2026年11月2日に依頼者が足した3曲
   const FUSION_BGMS = {
-    1: "",
+    1: "fusion1.mp3",
     2: "",
     3: "",
   };
@@ -132,7 +133,7 @@
   // lab の音を読み、読めなければ src の仮の音に差しかえる(options は Howl にそのまま渡す)
   function loadWithFallback(conf, options, onReplace) {
     if (!conf.lab) return { howl: new Howl({ src: [conf.src], ...options }), lab: false };
-    const howl = new Howl({ src: [conf.lab], ...options, volume: conf.labVolume ?? options.volume });
+    const howl = new Howl({ ...window.monjanSounds.howl(conf.lab), ...options, volume: conf.labVolume ?? options.volume });
     howl.once("loaderror", () => {
       console.warn("[モンじゃん！ SE] 効果音を読みこめませんでした(仮の音で鳴らします):", conf.lab);
       onReplace(new Howl({ src: [conf.src], ...options }));
@@ -142,16 +143,19 @@
 
   let bgm = null;
   if (window.Howl && !muted) {
-    for (const [name, conf] of Object.entries(SOUNDS)) {
+    Object.entries(SOUNDS).forEach(async ([name, conf]) => {
+      // まとめが 届くまでに押しても 無音に ならないように(ボタンの音だけ。5KB)
+      if (name === "start" || name === "press" || name === "tick") howls[name] = new Howl({ src: [conf.src], volume: conf.volume });
+      if (conf.lab && !(await window.monjanSounds.needs(conf.lab))) return;
       const loaded = loadWithFallback(conf, { volume: conf.volume, preload: true }, (howl) => {
         howls[name] = howl;
         usingLab[name] = false;
       });
       howls[name] = loaded.howl;
       usingLab[name] = loaded.lab;
-    }
+    });
     // html5:ファイルを全部読んで変換し終わるのを待たず、読みながら鳴らす(ページを移ってから鳴るまでが遅かった)
-    bgm = new Howl({ src: [BGM.src], volume: bgmVol(BGM.volume), loop: true, html5: true, autoplay: true });
+    bgm = new Howl({ src: [BGM.src], volume: bgmVol(BGM.volume), loop: true, html5: true, preload: false });
     // 自動再生を止められたら、最初の操作のあとに鳴らす(Howler の README の書き方)
     bgm.once("playerror", () => bgm.once("unlock", () => bgm.play()));
   }
@@ -168,7 +172,7 @@
   }
   loadBirthSe();
 
-  let fusionNumber = readFusionNumber();
+  let fusionNumber = DEFAULT_FUSION_BGM;
   let fusionOn = false;
   let fusionHowl = null;
 
@@ -180,8 +184,8 @@
 
   function startFusionBgm() {
     const src = FUSION_BGMS[fusionNumber];
-    if (!bgm || !src) return;
-    fusionHowl = new Howl({ src: [src], volume: 0, loop: true, html5: true });
+    if (!bgm || !window.monjanSounds.has(src)) return;
+    fusionHowl = new Howl({ ...window.monjanSounds.howl(src), volume: 0, loop: true, html5: true });
     fusionHowl.play();
     fusionHowl.fade(0, bgmVol(FUSION_BGM_VOLUMES[fusionNumber] ?? FUSION_BGM_VOLUMES[DEFAULT_FUSION_BGM]), FADE_MS);
   }
@@ -198,6 +202,7 @@
   // がったい中の BGM が流れているあいだだけ、いつもの BGM を小さくする(「なし」のときは下げない)
   function duckBgm() {
     fadeTo(bgm, bgmVol(fusionHowl ? BGM_DUCK_VOLUME : BGM.volume));
+    if (volumeFixed) bgm.mute(!!fusionHowl);
   }
 
   // 嵐の環境音。最初に使うときに作る(嵐のないテーマでは 読みこまない)
@@ -300,7 +305,20 @@
     clearSound = null;
   }
 
+  // iPhone・iPad は 曲の音量を 変えられない。小さくする代わりに 止めないと、合体中に 2曲が 重なる
+  const volumeFixed = (() => { const probe = new Audio(); probe.volume = 0.5; return probe.volume !== 0.5; })();
+  let bgmOn = false;
+
   window.sfx = {
+    loadBgm() { if (bgm && bgm.state() === "unloaded") bgm.load(); },
+    bgm(on) {
+      if (!bgm || on === bgmOn) return;
+      bgmOn = on;
+      if (!on) { bgm.stop(); return; }
+      this.loadBgm();
+      bgm.volume(bgmVol(BGM.volume));
+      bgm.play();
+    },
     chargeHit,
     // 読み込みが遅れた場合に、あとからまとめて鳴らさない。
     mashClear(round, releaseMs) {
@@ -341,7 +359,8 @@
       // 長い lab の音は 頭だけ鳴らして、終わりを消して止める
       const maxMs = usingLab[name] ? SOUNDS[name].maxMs : undefined;
       if (maxMs) {
-        setTimeout(() => h.fade(h.volume(id), 0, LAB_FADE_MS, id), Math.max(0, maxMs - LAB_FADE_MS));
+        const fadeMs = SOUNDS[name].fadeMs ?? LAB_FADE_MS;
+        setTimeout(() => h.fade(h.volume(id), 0, fadeMs, id), Math.max(0, maxMs - fadeMs));
         setTimeout(() => h.stop(id), maxMs + 50);
       }
     },
