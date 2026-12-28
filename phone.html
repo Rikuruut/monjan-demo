@@ -20,6 +20,7 @@
   <link rel="icon" type="image/png" href="static/phone/favicon-32.png">
   <link rel="stylesheet" href="phone-fonts.css">
   <link rel="stylesheet" href="phone.css">
+  <link rel="stylesheet" href="title.css">
   <script src="static/common/curtain.js"></script>
   <script defer src="static/vendor/howler/howler.core.min.js"></script>
   <script defer src="static/common/sound.js"></script>
@@ -27,17 +28,27 @@
   <script defer src="eggs.js"></script>
   <script defer src="site.js"></script>
   <script defer src="fonts.js"></script>
+  <script defer src="title.js"></script>
   <script defer src="phone.js"></script>
   <script defer src="mute.js"></script>
 </head>
-<body data-view="pick">
+<body data-view="title">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="egg-shape" clipPathUnits="objectBoundingBox">
     <path transform="scale(0.00520833 0.00378788) translate(-14 -8)" d="M110 8 C170 8 206 110 206 172 C206 232 164 272 110 272 C56 272 14 232 14 172 C14 110 50 8 110 8 Z"/>
   </clipPath></svg>
 
   <button id="mute" class="mute" type="button" aria-pressed="false">音あり</button>
 
-  <main id="view-pick" class="view pick">
+  <main id="view-title" class="view title-screen">
+    <h1 class="title-logo"><img src="static/phone/logo.webp" srcset="static/phone/logo.webp 720w, battle/assets/monjan-title-logo.webp 1774w" sizes="122vw" width="720" height="360" fetchpriority="high" alt="モンじゃん！ 生き物×モノで、キミだけのモンスター誕生！"><span>体験版</span></h1>
+    <button class="title-start" type="button">
+      <span class="title-start__glow"></span>
+      <span class="title-start__body"><span class="title-start__label">スタート！</span></span>
+    </button>
+    <p class="title-hint">音が出ます。<wbr>右上のボタンで消せます</p>
+  </main>
+
+  <main id="view-pick" class="view pick" hidden>
     <p class="brand"><img src="static/phone/logo.webp" width="720" height="360" alt="モンじゃん!"><span>体験版</span></p>
     <h1 class="title">何が生まれる？</h1>
     <p class="lead">たまごをタップしてね</p>

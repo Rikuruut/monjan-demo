@@ -49,6 +49,13 @@
     await img.decode();
   }
 
+  // ---- 0 タイトル。押すまで 音は鳴らない(ブラウザの決まり)ので、「スタート！」から 音が入る ----
+  el("view-title").addEventListener("click", () => {
+    play("press");
+    monjanFonts("phone");
+    swap(() => show("pick"));
+  }, { once: true });
+
   // ---- 1 えらぶ ----
   for (const item of window.MONJAN_EGGS) {
     const slot = document.createElement("button");

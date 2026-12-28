@@ -116,6 +116,22 @@ postForm = (url) => Promise.reject(new Error("体験版は通信しません: " 
     });
   }
 
+  // ---- タイトル。押すまで 音は鳴らない(ブラウザの決まり)ので、「スタート！」から 音が入る ----
+  let title = el("title-screen");
+  let starting = false;
+  function start() {
+    if (starting) return;
+    starting = true;
+    sound("press");
+    monjanCurtain.swap(() => {
+      title.remove();
+      title = null;
+      renderControls();
+      slots[cursor].focus({ preventScroll: true });
+    });
+  }
+  if (title) title.addEventListener("click", () => press("center"));
+
   // ---- えらぶ → あわせる → がったい → たんじょう ----
   async function choose(picked) {
     egg = picked;
@@ -193,7 +209,9 @@ postForm = (url) => Promise.reject(new Error("体験版は通信しません: " 
   captureScreen.headlineFor = (scene) => scene === "s1"
     ? "何が生まれる？ たまごを選んでね"
     : egg.animal + " × " + egg.object + " = ?";
-  captureScreen.buttonsFor = (scene) => scene === "s1"
+  captureScreen.buttonsFor = (scene) => title
+    ? { left: null, center: { label: "スタート！", action: start }, right: null }
+    : scene === "s1"
     ? {
       left: { label: "", quiet: true, disabled: cursor === 0, action: () => moveTo(cursor - 1) },
       center: { label: cursor === LOCKED ? "くわしく見る" : "決定", action: decide },

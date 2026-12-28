@@ -25,6 +25,7 @@
   <meta property="og:image:alt" content="「?」の付いた たまごが 3つ並んだ、体験版の紹介画像">
   <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="keys.css">
+<link rel="stylesheet" href="title.css">
 <link rel="stylesheet" href="demo.css">
 </head>
 <body>
@@ -516,7 +517,17 @@
       <symbol id="knob-glyph-right" viewBox="0 0 100 100"><g transform="matrix(-1 0 0 1 100 0)"><path class="glyph-line" d="M74 50H28M46 30L26 50l20 20"/></g></symbol>
     </defs>
   </svg>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="shelf-egg" clipPathUnits="objectBoundingBox">
+    <section id="title-screen" class="title-screen">
+    <h1 class="title-logo"><img src="battle/assets/monjan-title-logo.webp" width="1774" height="887" fetchpriority="high" alt="モンじゃん！ 生き物×モノで、キミだけのモンスター誕生！"><span>体験版</span></h1>
+    <button class="title-start" type="button">
+      <span class="title-start__glow"></span>
+      <span class="title-start__body"><kbd class="key-cap">Enter</kbd><span class="title-start__label">スタート！</span></span>
+    </button>
+    <p class="title-hint">音が出ます。右上のボタンで消せます</p>
+  </section>
+  <script>if (document.documentElement.classList.contains("curtain-closed")) document.getElementById("title-screen").remove();</script>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="shelf-egg" clipPathUnits="objectBoundingBox">
     <path transform="scale(0.00520833 0.00378788) translate(-14 -8)" d="M110 8 C170 8 206 110 206 172 C206 232 164 272 110 272 C56 272 14 232 14 172 C14 110 50 8 110 8 Z"/>
   </clipPath></svg>
   <div id="egg-shelf" class="egg-shelf" role="listbox" aria-label="たまごを選ぶ" aria-orientation="horizontal"></div>
@@ -591,6 +602,7 @@
 <script src="site.js"></script>
 <script src="eggs.js"></script>
 <script src="fonts.js"></script>
+<script src="title.js"></script>
 <script src="static/common/core.js"></script>
 <script src="demo.js"></script>
 <script src="mute.js"></script>

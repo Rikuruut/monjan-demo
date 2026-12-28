@@ -9,6 +9,24 @@
 #stage .signboard h1 small { padding: 2px 14px 4px; border-radius: 999px; background: var(--sun); color: var(--ink); }
 #stage .lamps { margin-right: 176px; }
 
+/* ---- タイトル(中身は title.css)。出ているあいだ、うしろの画面は 見せず・さわれなくする ---- */
+#stage > .title-screen {
+  position: absolute;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+  background:
+    linear-gradient(transparent 61%, #0d22195c 82%, #0d2219a8),
+    url("static/battle/backgrounds/fantasy-title-soft.webp") 50% 50% / cover;
+}
+#stage:has(> .title-screen) > :not(.title-screen, .mute) { visibility: hidden; }
+#stage .title-start { margin-top: 26px; }
+#stage .title-hint { margin-top: 40px; }
+.touch .title-start .key-cap { display: none; }
+
 /* ---- えらぶ画面 ---- */
 #stage[data-scene="s1"] .scene-art { display: none; }
 .egg-shelf {
