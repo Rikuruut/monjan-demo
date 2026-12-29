@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="keys.css?v=eae66612">
 <link rel="stylesheet" href="title.css?v=f6560675">
 <link rel="stylesheet" href="demo.css?v=d27d27d4">
+<link rel="stylesheet" href="intro.css?v=471d42a6">
 </head>
 <body>
 
@@ -528,7 +529,45 @@
     <p class="title-hint">音が出ます。右上のボタンで消せます</p>
     <p class="title-credits">音声素材：あみたろの声素材工房（https://amitaro.net/）<br>効果音：効果音ラボ・ElevenLabs（elevenlabs.io）</p>
   </section>
-  <script>if (document.documentElement.classList.contains("curtain-closed")) document.getElementById("title-screen").remove();</script>
+  <section id="intro-screen" class="intro-screen" tabindex="-1" aria-label="モンモンの説明" hidden>
+<button class="intro-skip" type="button"><kbd class="key-cap">Esc</kbd>スキップ</button>
+<p class="intro-read" aria-live="polite"></p>
+<div class="intro-art" aria-hidden="true">
+  <div class="intro-scene intro-scene--logo">
+    <img src="battle/assets/monjan-title-logo.webp" width="1774" height="887" alt="">
+    <span class="intro-badge">体験版</span>
+  </div>
+  <div class="intro-scene intro-scene--mix">
+    <span class="intro-pic"><img src="static/phone/animals/wolf.webp" width="384" height="384" fetchpriority="low" alt=""><b>動物</b></span>
+    <i>＋</i>
+    <span class="intro-pic"><img src="assets/objects/bicycle.webp" width="768" height="576" fetchpriority="low" alt=""><b>物</b></span>
+    <i>→</i>
+    <span class="intro-pic intro-pic--born"><img src="assets/monsters/rougaride.webp" width="1024" height="768" fetchpriority="low" alt=""><b>モンスター！</b></span>
+  </div>
+  <div class="intro-scene intro-scene--camera">
+    <span class="intro-phone"><span class="intro-finder"><img src="assets/objects/bicycle.webp" width="768" height="576" fetchpriority="low" alt=""></span><span class="intro-shutter"></span></span>
+    <span class="intro-badge">展示版</span>
+  </div>
+  <div class="intro-scene intro-scene--eggs">
+    <span class="intro-egg"><img src="static/themes/fusion/eggs/base.webp" alt=""><i>?</i></span>
+    <span class="intro-egg"><img src="static/themes/fusion/eggs/base.webp" alt=""><i>?</i></span>
+    <span class="intro-egg"><img src="static/themes/fusion/eggs/base.webp" alt=""><i>?</i></span>
+    <span class="intro-badge">体験版</span>
+  </div>
+</div>
+<div class="intro-guide" aria-hidden="true">
+  <img srcset="assets/phone/mascot.webp 400w, static/battle/assets/guide/mascot.webp 720w" sizes="(max-height: 480px) 110px, (max-width: 599px) 130px, 360px" src="static/battle/assets/guide/mascot.webp" width="720" height="720" fetchpriority="low" alt="">
+  <img srcset="assets/phone/mascot-talk.webp 400w, static/battle/assets/guide/mascot-talk.webp 720w" sizes="(max-height: 480px) 110px, (max-width: 599px) 130px, 360px" src="static/battle/assets/guide/mascot-talk.webp" width="720" height="720" fetchpriority="low" alt="">
+</div>
+<div class="intro-speech" aria-hidden="true">
+  <span class="intro-name">モンモン</span>
+  <p class="intro-text"></p>
+  <i class="intro-more">▼</i>
+</div>
+<ol class="intro-dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+
+  </section>
+  <script>if (document.documentElement.classList.contains("curtain-closed")) for (const id of ["title-screen", "intro-screen"]) document.getElementById(id).remove();</script>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="shelf-egg" clipPathUnits="objectBoundingBox">
     <path transform="scale(0.00520833 0.00378788) translate(-14 -8)" d="M110 8 C170 8 206 110 206 172 C206 232 164 272 110 272 C56 272 14 232 14 172 C14 110 50 8 110 8 Z"/>
@@ -605,10 +644,11 @@
 
 <script src="site.js?v=c7e93f51"></script>
 <script src="eggs.js?v=29342bea"></script>
-<script src="fonts.js?v=9e445353"></script>
+<script src="fonts.js?v=db412f6c"></script>
 <script src="title.js?v=821b16a2"></script>
+<script src="intro.js?v=cf75b213"></script>
 <script src="static/common/core.js?v=6cedec72"></script>
-<script src="demo.js?v=76edf11d"></script>
+<script src="demo.js?v=f0f08a3f"></script>
 <script src="mute.js?v=4e7243c1"></script>
 <link rel="stylesheet" href="static/common/dev-menu/menu.css?v=33552f72">
 
